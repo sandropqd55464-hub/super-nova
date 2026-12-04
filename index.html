@@ -10,8 +10,7 @@ body{background:#000;color:#fff}
 .hero{min-height:100vh;background-image:url('fundo.jpg');background-size:cover;background-position:center;display:flex;flex-direction:column}
 .fundo{background:rgba(0,0,0,0.45);min-height:100vh;display:flex;flex-direction:column}
 .topo{padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:3px;font-size:22px}
-.logo span{color:#ff8c00}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px}.logo span{color:#ff8c00}
 .topo a{color:#fff;text-decoration:none;font-size:12px;border:1px solid #888;padding:8px 16px;border-radius:20px}
 .meio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 h1{font-size:62px;letter-spacing:10px;color:#ff8c00;text-shadow:0 0 40px #ff6a00}
@@ -22,22 +21,21 @@ p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 .laranja{background:linear-gradient(90deg,#ff7a00,#ffb300);color:#000}
 .transp{background:rgba(0,0,0,0.5);color:#fff;border:1px solid #fff}
 .rodape{padding:20px;font-size:12px;letter-spacing:4px;color:#ddd;text-align:center}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:999;align-items:center;justify-content:center;padding:15px}
+.modal{display:none;position:fixed;inset:0;background:#0a0a0a;z-index:999;flex-direction:column}
 .modal.aberto{display:flex}
-.caixa-modal{background:#111;border:2px solid #ff8c00;border-radius:20px;max-width:620px;width:100%;padding:25px;max-height:92vh;overflow:auto}
-.caixa-modal h3{color:#ff8c00;font-size:24px;margin-bottom:8px}
-.caixa-modal p{color:#ddd;font-size:14px}
-.fechar{float:right;background:#ff8c00;border:0;padding:8px 14px;border-radius:50%;font-weight:bold;cursor:pointer}
-.opcao{width:100%;text-align:left;background:#000;border:1px solid #444;border-radius:14px;color:#fff;padding:16px;margin-top:12px;cursor:pointer;font-size:15px}
-.opcao:hover{border-color:#ff8c00}
-.opcao b{color:#ffb300}
-.chat{margin-top:15px;display:flex;gap:8px}
-.chat input{flex:1;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:12px}
-.resultado{margin-top:18px;background:#fff;color:#000;border-radius:16px;overflow:hidden;display:none;text-align:left}
-.resultado .topo-result{background:#ff8c00;padding:16px;font-weight:900;font-size:20px}
-.resultado .corpo{padding:16px}
-.resultado .item{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;font-size:14px}
-.resultado .cta{background:#000;color:#fff;text-align:center;padding:14px;font-weight:bold;margin-top:12px;border-radius:12px}
+.chat-topo{background:#111;border-bottom:1px solid #333;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.chat-topo b{color:#ff8c00}
+.fechar{background:#ff8c00;border:0;padding:8px 14px;border-radius:50%;font-weight:bold;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#111}
+.chip{background:#222;border:1px solid #444;color:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:12px}
+.chip:hover{border-color:#ff8c00;color:#ffb300}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:13px 16px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg.user{background:#ff8c00;color:#000;align-self:flex-end}
+.msg.ia{background:#1a1a1a;border:1px solid #333;align-self:flex-start}
+.msg.ia b{color:#ffb300}
+.input-area{display:flex;gap:8px;padding:12px;background:#111;border-top:1px solid #333}
+.input-area input{flex:1;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:14px}
 @media(max-width:600px){h1{font-size:42px;letter-spacing:5px}}
 </style>
 </head>
@@ -49,55 +47,53 @@ p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 <h2>O NASCIMENTO DE UMA ESTRELA</h2>
 <p>"No espaço sideral, uma estrela explodiu. E no lugar da destruição, nasceu a mais brilhante de todas. Laranja. Dourada. Feita para criar, proteger e construir o futuro."</p>
 <div class="botoes">
-<button class="btn laranja" onclick="abrir('m1')">CONHECER A SUPER NOVA</button>
-<button class="btn transp" onclick="abrir('m2')">COMEÇAR A CRIAR →</button>
+<button class="btn laranja" onclick="abrirChat()">CONHECER A SUPER NOVA</button>
+<button class="btn transp" onclick="abrirChat()">COMEÇAR A CRIAR →</button>
 </div>
 </div>
-<div class="rodape">MANAUS - AMAZONAS - 2026</div>
+<div class="rodape">MANAUS - AMAZONAS - 2026 • APP • SISTEMA • SAAS • B2B • B2C • STARTUP</div>
 </div></div>
-<div id="m1" class="modal"><div class="caixa-modal">
-<button class="fechar" onclick="fecharBtn('m1')">X</button>
-<h3>✦ O QUE A SUPER NOVA FAZ?</h3>
-<p>Você fala, ela cria. Você NÃO precisa saber programar.<br><br>
-🌐 <b style="color:#ffb300">Sites</b> - Site, loja, landing page<br>
-⚙️ <b style="color:#ffb300">Sistemas</b> - Agendamento, vendas<br>
-🚀 <b style="color:#ffb300">SaaS</b> - Seu negócio pronto pra vender</p>
-<button class="btn laranja" style="width:100%;margin-top:15px" onclick="fecharBtn('m1');abrir('m2')">QUERO CRIAR AGORA →</button>
-</div></div>
-<div id="m2" class="modal"><div class="caixa-modal">
-<button class="fechar" onclick="fecharBtn('m2')">X</button>
-<h3>✦ O QUE VOCÊ QUER CRIAR?</h3>
-<p>É só clicar. Sem código, sem curso, sem VS Code.</p>
-<button class="opcao" onclick="gerar('salgados')">🍗 <b>Site de Salgados</b><br><span style="font-size:13px;color:#ccc">Cardápio, preços, botão de WhatsApp</span></button>
-<button class="opcao" onclick="gerar('loja')">🛍️ <b>Minha Loja</b><br><span style="font-size:13px;color:#ccc">Produtos, preços, vender online</span></button>
-<button class="opcao" onclick="gerar('agenda')">📅 <b>Sistema de Agendamento</b><br><span style="font-size:13px;color:#ccc">Salão, barbearia, clínica</span></button>
-<div class="chat"><input id="pedido" placeholder="Ou escreve aqui: quero um site de..."><button class="btn laranja" onclick="gerarTexto()">Criar</button></div>
-<div id="resultado" class="resultado"><div class="topo-result" id="r-titulo"></div><div class="corpo"><div id="r-itens"></div><div class="cta">✅ SEU SITE ESTÁ PRONTO! É SÓ USAR</div></div></div>
-</div></div>
+
+<div id="chatModal" class="modal">
+<div class="chat-topo"><div><b>✦ SUPER NOVA</b> <span style="color:#888;font-size:12px">• Criadora - igual Claude / ChatGPT, mas sua</span></div><button class="fechar" onclick="fecharChat()">X</button></div>
+<div class="chips">
+<button class="chip" onclick="sugestao('Quero criar um APP')">📱 APP</button>
+<button class="chip" onclick="sugestao('Quero criar um SISTEMA')">⚙️ SISTEMA</button>
+<button class="chip" onclick="sugestao('Quero criar um SAAS')">🚀 SAAS</button>
+<button class="chip" onclick="sugestao('Quero criar um negócio B2B')">🏢 B2B</button>
+<button class="chip" onclick="sugestao('Quero criar um negócio B2C')">🛍️ B2C</button>
+<button class="chip" onclick="sugestao('Quero criar uma STARTUP')">💡 STARTUP</button>
+<button class="chip" onclick="sugestao('Quero criar uma LOJA')">🏪 LOJA</button>
+<button class="chip" onclick="sugestao('Quero criar um SITE')">🌐 SITE</button>
+</div>
+<div id="chat" class="chat"></div>
+<div class="input-area"><input id="entrada" placeholder="Fala sua ideia aqui... Ex: Quero criar um app de entrega em Manaus"><button class="btn laranja" onclick="enviar()">➤</button></div>
+</div>
+
 <script>
-function abrir(id){document.getElementById(id).classList.add('aberto')}
-function fecharBtn(id){document.getElementById(id).classList.remove('aberto')}
-function gerar(tipo){
-var titulo='', itens='';
-if(tipo==='salgados'){titulo='🍗 MADAME COXINHA - SALGADOS'; itens='<div class=item><span>Coxinha de Frango</span><b>R$ 5,00</b></div><div class=item><span>Bolinha de Queijo</span><b>R$ 5,00</b></div><div class=item><span>Kibe</span><b>R$ 5,00</b></div><div class=item><span>Enroladinho</span><b>R$ 5,00</b></div>';}
-if(tipo==='loja'){titulo='🛍️ MINHA LOJA'; itens='<div class=item><span>Produto 1 - Camisa</span><b>R$ 49,90</b></div><div class=item><span>Produto 2 - Boné</span><b>R$ 29,90</b></div><div class=item><span>Produto 3 - Caneca</span><b>R$ 19,90</b></div>';}
-if(tipo==='agenda'){titulo='📅 TÁ AGENDADO'; itens='<div class=item><span>09:00 - Corte Masculino</span><b>Disponível</b></div><div class=item><span>10:00 - Escova</span><b>Disponível</b></div><div class=item><span>11:00 - Manicure</span><b>Disponível</b></div>';}
-mostrar(titulo,itens);
+var etapa=0; var ideia='';
+function abrirChat(){document.getElementById('chatModal').classList.add('aberto'); if(document.getElementById('chat').innerHTML===''){addIA('Olá! Eu sou a SUPER NOVA ✦\n\nEu não te dou nada pronto e limitado. Eu crio JUNTO com você, igual Claude / ChatGPT.\n\nMe conta sua ideia, do seu jeito. Pode ser APP, SISTEMA, SAAS, B2B, B2C, STARTUP, LOJA, SITE... o que você quiser.\n\nQual é a sua ideia?');}}
+function fecharChat(){document.getElementById('chatModal').classList.remove('aberto')}
+function sugestao(t){document.getElementById('entrada').value=t; enviar();}
+function addIA(txt){var d=document.createElement('div'); d.className='msg ia'; d.textContent=txt; document.getElementById('chat').appendChild(d); document.getElementById('chat').scrollTop=99999;}
+function addUser(txt){var d=document.createElement('div'); d.className='msg user'; d.textContent=txt; document.getElementById('chat').appendChild(d);}
+function enviar(){
+var inp=document.getElementById('entrada'); var txt=inp.value.trim(); if(!txt) return; addUser(txt); inp.value='';
+var t=txt.toLowerCase(); setTimeout(function(){
+if(etapa===0){ideia=txt; etapa=1;
+var tipo='seu projeto';
+if(t.includes('app')) tipo='APP'; else if(t.includes('saas')) tipo='SAAS'; else if(t.includes('b2b')) tipo='B2B'; else if(t.includes('b2c')) tipo='B2C'; else if(t.includes('startup')) tipo='STARTUP'; else if(t.includes('sistema')) tipo='SISTEMA'; else if(t.includes('loja')) tipo='LOJA'; else if(t.includes('site')) tipo='SITE';
+addIA('Boa ideia! 🔥 Vamos criar seu '+tipo+': "'+ideia+'"\n\nEu tive 3 ideias pra melhorar ela:\n\n1. Fazer ele simples no começo, pra você lançar rápido e validar\n2. Colocar login, painel e pagamento depois\n3. Deixar ele bonito, laranja/dourado, com sua cara\n\nMe diz:\n- É pra quem? Pra empresas (B2B) ou pro cliente final (B2C)?\n- Qual o nome que você quer?\n- Qual a primeira função que ele TEM que ter?');
+}else if(etapa===1){etapa=2; addIA('Perfeito! Entendi.\n\nEntão o plano da sua SUPER NOVA ficou assim:\n\n✅ PROJETO: '+ideia+'\n✅ PÚBLICO: '+txt+'\n✅ FASE 1: Tela inicial + cadastro + função principal\n✅ FASE 2: Painel + pagamento + área do cliente\n✅ FASE 3: App + automação\n\nQuer que eu já monte a FASE 1 agora? Ou quer mudar alguma coisa? Fala: "muda isso", "adiciona login", "quero outra cor", "me dá mais ideias"... Eu vou criando com você.');
+}else{
+if(t.includes('muda')||t.includes('adiciona')||t.includes('coloca')||t.includes('troca')){addIA('Boa! Anotei: "'+txt+'"\n\nJá atualizei seu projeto com isso. ✅\n\nO que mais você quer mudar ou adicionar? Pode falar do seu jeito, eu vou aprendendo e criando junto.');}
+else if(t.includes('ideia')||t.includes('mais')){addIA('Mais 3 ideias pra você:\n\n1. Fazer um plano grátis pra atrair gente e um plano pago pra lucrar\n2. Criar um grupo no WhatsApp pra quem usar\n3. Fazer um vídeo curto mostrando como funciona\n\nQual dessas você gostou? Ou quer que eu pense em outra?');}
+else if(t.includes('login')||t.includes('pagamento')||t.includes('painel')){addIA('Vou adicionar '+txt+' no seu projeto. ✅\n\nAgora seu projeto tem:\n- Tela inicial\n- '+txt+'\n- Área do usuário\n\nQuer que eu continue? Fala a próxima função que você quer.');}
+else{addIA('Entendi! Vou guardar essa ideia: "'+txt+'"\n\nE vou usar ela no seu projeto: '+ideia+'\n\nContinua... O que mais você quer que ele faça? Pode falar tudo, eu vou montando com você, sem te limitar.');}
 }
-function gerarTexto(){
-var p=document.getElementById('pedido').value.toLowerCase();
-if(p.includes('salga')||p.includes('coxinha')) gerar('salgados');
-else if(p.includes('loja')||p.includes('vender')) gerar('loja');
-else if(p.includes('agenda')||p.includes('salao')||p.includes('barbear')) gerar('agenda');
-else gerar('salgados');
+},500);
 }
-function mostrar(titulo,itens){
-var r=document.getElementById('resultado');
-document.getElementById('r-titulo').innerHTML=titulo;
-document.getElementById('r-itens').innerHTML=itens;
-r.style.display='block';
-r.scrollIntoView({behavior:'smooth',block:'center'});
-}
+document.getElementById('entrada').addEventListener('keydown',function(e){if(e.key==='Enter') enviar();});
 </script>
 </body>
 </html>
