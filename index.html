@@ -6,35 +6,37 @@
 <title>SUPER NOVA - O Nascimento de uma Estrela</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
-.topo{padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;letter-spacing:3px;font-size:20px}
-.logo span{color:#ff7a00}
-.topo a{color:#fff;text-decoration:none;font-size:12px;border:1px solid #444;padding:8px 14px;border-radius:20px}
-.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 55%, #ff6a00 0%, #ff3d00 15%, #3a0a00 35%, #000 70%)}
-.hero img{width:340px;max-width:90%;border-radius:50%;box-shadow:0 0 100px #ff6a00;margin:20px 0}
-h1{font-size:64px;letter-spacing:8px;color:#ff8c00;text-shadow:0 0 30px #ff6a00}
-h2{font-size:20px;letter-spacing:6px;margin:10px 0 20px;color:#fff}
-p{max-width:650px;line-height:1.7;color:#ddd;font-size:15px}
-.botoes{margin-top:30px;display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
-.btn{padding:16px 28px;border-radius:30px;font-weight:bold;cursor:pointer;border:0;font-size:14px}
+body{background:#000;color:#fff;min-height:100vh;background-image:url('fundo.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+.fundo{background:rgba(0,0,0,0.45);min-height:100vh;display:flex;flex-direction:column}
+.topo{padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px}
+.logo span{color:#ff8c00}
+.topo a{color:#fff;text-decoration:none;font-size:12px;border:1px solid #888;padding:8px 16px;border-radius:20px}
+.meio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+h1{font-size:62px;letter-spacing:10px;color:#ff8c00;text-shadow:0 0 40px #ff6a00}
+h2{font-size:19px;letter-spacing:7px;margin:12px 0 20px}
+p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
+.botoes{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.btn{padding:16px 30px;border-radius:30px;font-weight:bold;cursor:pointer;border:0;font-size:14px}
 .laranja{background:linear-gradient(90deg,#ff7a00,#ffb300);color:#000}
-.transparente{background:transparent;color:#fff;border:1px solid #fff}
-.rodape{padding:20px;font-size:12px;letter-spacing:3px;color:#aaa}
+.transp{background:rgba(0,0,0,0.5);color:#fff;border:1px solid #fff}
+.rodape{padding:20px;font-size:12px;letter-spacing:4px;color:#ddd;text-align:center}
+@media(max-width:600px){h1{font-size:42px;letter-spacing:5px}}
 </style>
 </head>
 <body>
+<div class="fundo">
 <div class="topo"><div class="logo">✦ SUPER <span>NOVA</span></div><a href="#">Início</a></div>
-<div class="hero">
+<div class="meio">
 <h1>SUPER NOVA</h1>
 <h2>O NASCIMENTO DE UMA ESTRELA</h2>
 <p>"No espaço sideral, uma estrela explodiu. E no lugar da destruição, nasceu a mais brilhante de todas. Laranja. Dourada. Feita para criar, proteger e construir o futuro."</p>
-<img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&q=80" alt="Explosão da Super Nova">
 <div class="botoes">
-<button class="btn laranja" onclick="alert('Bem-vindo à SUPER NOVA!')">CONHECER A SUPER NOVA</button>
-<button class="btn transparente" onclick="alert('Vamos criar! O que você quer que a SUPER NOVA crie hoje?')">COMEÇAR A CRIAR →</button>
+<button class="btn laranja">CONHECER A SUPER NOVA</button>
+<button class="btn transp">COMEÇAR A CRIAR →</button>
 </div>
 </div>
 <div class="rodape">MANAUS - AMAZONAS - 2026</div>
+</div>
 </body>
 </html>
