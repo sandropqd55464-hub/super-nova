@@ -26,14 +26,10 @@ p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 .chat-topo{background:#111;border-bottom:1px solid #333;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
 .chat-topo b{color:#ff8c00}
 .fechar{background:#ff8c00;border:0;padding:8px 14px;border-radius:50%;font-weight:bold;cursor:pointer}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#111}
-.chip{background:#222;border:1px solid #444;color:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:12px}
-.chip:hover{border-color:#ff8c00;color:#ffb300}
 .chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .msg{max-width:85%;padding:13px 16px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
 .msg.user{background:#ff8c00;color:#000;align-self:flex-end}
 .msg.ia{background:#1a1a1a;border:1px solid #333;align-self:flex-start}
-.msg.ia b{color:#ffb300}
 .input-area{display:flex;gap:8px;padding:12px;background:#111;border-top:1px solid #333}
 .input-area input{flex:1;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:14px}
 @media(max-width:600px){h1{font-size:42px;letter-spacing:5px}}
@@ -47,51 +43,43 @@ p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 <h2>O NASCIMENTO DE UMA ESTRELA</h2>
 <p>"No espaço sideral, uma estrela explodiu. E no lugar da destruição, nasceu a mais brilhante de todas. Laranja. Dourada. Feita para criar, proteger e construir o futuro."</p>
 <div class="botoes">
-<button class="btn laranja" onclick="abrirChat()">CONHECER A SUPER NOVA</button>
-<button class="btn transp" onclick="abrirChat()">COMEÇAR A CRIAR →</button>
+<button class="btn laranja" onclick="abrirChat()">COMEÇAR A CRIAR →</button>
 </div>
 </div>
-<div class="rodape">MANAUS - AMAZONAS - 2026 • APP • SISTEMA • SAAS • B2B • B2C • STARTUP</div>
+<div class="rodape">MANAUS - AMAZONAS - 2026</div>
 </div></div>
 
 <div id="chatModal" class="modal">
-<div class="chat-topo"><div><b>✦ SUPER NOVA</b> <span style="color:#888;font-size:12px">• Criadora - igual Claude / ChatGPT, mas sua</span></div><button class="fechar" onclick="fecharChat()">X</button></div>
-<div class="chips">
-<button class="chip" onclick="sugestao('Quero criar um APP')">📱 APP</button>
-<button class="chip" onclick="sugestao('Quero criar um SISTEMA')">⚙️ SISTEMA</button>
-<button class="chip" onclick="sugestao('Quero criar um SAAS')">🚀 SAAS</button>
-<button class="chip" onclick="sugestao('Quero criar um negócio B2B')">🏢 B2B</button>
-<button class="chip" onclick="sugestao('Quero criar um negócio B2C')">🛍️ B2C</button>
-<button class="chip" onclick="sugestao('Quero criar uma STARTUP')">💡 STARTUP</button>
-<button class="chip" onclick="sugestao('Quero criar uma LOJA')">🏪 LOJA</button>
-<button class="chip" onclick="sugestao('Quero criar um SITE')">🌐 SITE</button>
-</div>
+<div class="chat-topo"><div><b>✦ SUPER NOVA</b></div><button class="fechar" onclick="fecharChat()">X</button></div>
 <div id="chat" class="chat"></div>
-<div class="input-area"><input id="entrada" placeholder="Fala sua ideia aqui... Ex: Quero criar um app de entrega em Manaus"><button class="btn laranja" onclick="enviar()">➤</button></div>
+<div class="input-area"><input id="entrada" placeholder="Conta o que você tem em mente..."><button class="btn laranja" onclick="enviar()">➤</button></div>
 </div>
 
 <script>
-var etapa=0; var ideia='';
-function abrirChat(){document.getElementById('chatModal').classList.add('aberto'); if(document.getElementById('chat').innerHTML===''){addIA('Olá! Eu sou a SUPER NOVA ✦\n\nEu não te dou nada pronto e limitado. Eu crio JUNTO com você, igual Claude / ChatGPT.\n\nMe conta sua ideia, do seu jeito. Pode ser APP, SISTEMA, SAAS, B2B, B2C, STARTUP, LOJA, SITE... o que você quiser.\n\nQual é a sua ideia?');}}
+var falas=[];
+function abrirChat(){document.getElementById('chatModal').classList.add('aberto'); if(document.getElementById('chat').innerHTML===''){addIA('Estou aqui. 👂\n\nConta o que você tem em mente, do seu jeito. Sem pressa.');}}
 function fecharChat(){document.getElementById('chatModal').classList.remove('aberto')}
-function sugestao(t){document.getElementById('entrada').value=t; enviar();}
 function addIA(txt){var d=document.createElement('div'); d.className='msg ia'; d.textContent=txt; document.getElementById('chat').appendChild(d); document.getElementById('chat').scrollTop=99999;}
 function addUser(txt){var d=document.createElement('div'); d.className='msg user'; d.textContent=txt; document.getElementById('chat').appendChild(d);}
 function enviar(){
-var inp=document.getElementById('entrada'); var txt=inp.value.trim(); if(!txt) return; addUser(txt); inp.value='';
-var t=txt.toLowerCase(); setTimeout(function(){
-if(etapa===0){ideia=txt; etapa=1;
-var tipo='seu projeto';
-if(t.includes('app')) tipo='APP'; else if(t.includes('saas')) tipo='SAAS'; else if(t.includes('b2b')) tipo='B2B'; else if(t.includes('b2c')) tipo='B2C'; else if(t.includes('startup')) tipo='STARTUP'; else if(t.includes('sistema')) tipo='SISTEMA'; else if(t.includes('loja')) tipo='LOJA'; else if(t.includes('site')) tipo='SITE';
-addIA('Boa ideia! 🔥 Vamos criar seu '+tipo+': "'+ideia+'"\n\nEu tive 3 ideias pra melhorar ela:\n\n1. Fazer ele simples no começo, pra você lançar rápido e validar\n2. Colocar login, painel e pagamento depois\n3. Deixar ele bonito, laranja/dourado, com sua cara\n\nMe diz:\n- É pra quem? Pra empresas (B2B) ou pro cliente final (B2C)?\n- Qual o nome que você quer?\n- Qual a primeira função que ele TEM que ter?');
-}else if(etapa===1){etapa=2; addIA('Perfeito! Entendi.\n\nEntão o plano da sua SUPER NOVA ficou assim:\n\n✅ PROJETO: '+ideia+'\n✅ PÚBLICO: '+txt+'\n✅ FASE 1: Tela inicial + cadastro + função principal\n✅ FASE 2: Painel + pagamento + área do cliente\n✅ FASE 3: App + automação\n\nQuer que eu já monte a FASE 1 agora? Ou quer mudar alguma coisa? Fala: "muda isso", "adiciona login", "quero outra cor", "me dá mais ideias"... Eu vou criando com você.');
+var inp=document.getElementById('entrada'); var txt=inp.value.trim(); if(!txt) return; addUser(txt); falas.push(txt); inp.value='';
+var t=txt.toLowerCase();
+setTimeout(function(){
+if(t.includes('pode criar') || t.includes('monta') || t.includes('faz pra mim') || t.includes('criar agora')){
+var resumo=falas.join(' | ');
+addIA('Entendi tudo que você me contou. Vou transformar o que VOCÊ falou em um prompt:\n\n---\nPROMPT DA SUA IDEIA:\n'+resumo+'\n---\n\nÉ isso mesmo? Se quiser, continua falando que eu vou acrescentando.');
 }else{
-if(t.includes('muda')||t.includes('adiciona')||t.includes('coloca')||t.includes('troca')){addIA('Boa! Anotei: "'+txt+'"\n\nJá atualizei seu projeto com isso. ✅\n\nO que mais você quer mudar ou adicionar? Pode falar do seu jeito, eu vou aprendendo e criando junto.');}
-else if(t.includes('ideia')||t.includes('mais')){addIA('Mais 3 ideias pra você:\n\n1. Fazer um plano grátis pra atrair gente e um plano pago pra lucrar\n2. Criar um grupo no WhatsApp pra quem usar\n3. Fazer um vídeo curto mostrando como funciona\n\nQual dessas você gostou? Ou quer que eu pense em outra?');}
-else if(t.includes('login')||t.includes('pagamento')||t.includes('painel')){addIA('Vou adicionar '+txt+' no seu projeto. ✅\n\nAgora seu projeto tem:\n- Tela inicial\n- '+txt+'\n- Área do usuário\n\nQuer que eu continue? Fala a próxima função que você quer.');}
-else{addIA('Entendi! Vou guardar essa ideia: "'+txt+'"\n\nE vou usar ela no seu projeto: '+ideia+'\n\nContinua... O que mais você quer que ele faça? Pode falar tudo, eu vou montando com você, sem te limitar.');}
+var respostas=[
+'Entendi. Me conta mais... O que mais tem na sua mente sobre isso?',
+'To te escutando. Continua... O que mais você pensou?',
+'Hmm, interessante. E o que mais? Pode falar tudo que vier na mente.',
+'To anotando tudo que você fala. O que mais você quer que tenha?',
+'Beleza. E depois disso, o que mais você imagina? Pode continuar.'
+];
+var r=respostas[Math.floor(Math.random()*respostas.length)];
+addIA(r+'\n\nQuando você terminar de contar tudo, é só falar "pode criar agora".');
 }
-},500);
+},400);
 }
 document.getElementById('entrada').addEventListener('keydown',function(e){if(e.key==='Enter') enviar();});
 </script>
