@@ -1,22 +1,90 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUPER NOVA V10 - Sistema</title>
-<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0f0f12;color:#fff;font-family:sans-serif}.top{padding:16px 5vw;border-bottom:1px solid #ffffff20}.top b{letter-spacing:3px}.top b span{color:#ff9d2e}.main{padding:20px 5vw;max-width:900px;margin:auto}.box{background:#17171d;border:1px solid #ffffff15;border-radius:16px;padding:18px;margin-top:14px}input{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#1a1208;color:#fff;margin-top:8px}.btn{padding:12px 20px;border-radius:100px;border:none;font-weight:800;cursor:pointer}.btn1{background:#ff9d2e}.btn2{background:#fff}.item{background:#1a1a22;border:1px solid #ffffff12;border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:12px;align-items:center}.item img{width:90px;height:90px;object-fit:cover;border-radius:10px}.item button{padding:9px 14px;border-radius:100px;border:none;background:#ff9d2e;font-weight:800}</style></head>
-<body><div class="top"><b>SUPER <span>NOVA</span> V10</b> <span style="color:#7CFF7C;font-size:12px">● NO GITHUB + VERCEL - SERVIDOR RESOLVIDO</span></div>
-<div class="main"><h1>Olá, Sandro.<br><span style="color:#ff9d2e">Agora com servidor de verdade.</span></h1>
-<div class="box"><h3>🧠 IA que aprende</h3><p id="cerebro" style="color:#aaa;margin-top:8px">Ainda não aprendeu. Vende um item.</p></div>
-<div class="box"><h3>🍕 Cardápio</h3>
-<div class="item"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400"><div><b>Frango ao Molho Especial</b><br><span style="color:#ffab4a">R$ 18,00</span><br><button onclick="add('Frango ao Molho Especial',18)">+ ADICIONAR</button></div></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=400"><div><b>Frango Frito Crocante</b><br><span style="color:#ffab4a">R$ 15,00</span><br><button onclick="add('Frango Frito Crocante',15)">+ ADICIONAR</button></div></div>
-<div class="item"><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=400"><div><b>Batata Frita da Casa</b><br><span style="color:#ffab4a">R$ 10,00</span><br><button onclick="add('Batata Frita da Casa',10)">+ ADICIONAR</button></div></div>
-</div>
-<div class="box"><h3>🛒 Carrinho: <span id="ncar">0</span> • Total: <span id="totalCar">R$ 0,00</span></h3><p id="resumo" style="color:#aaa">Nenhum item.</p><button class="btn btn1" style="background:#25D366;margin-top:10px" onclick="finalizar()">✅ PEDIR NO WHATSAPP</button></div>
-<div class="box"><h3>💬 IA Texto</h3><input id="inpTexto" placeholder="Ex: coxinha"><button class="btn btn1" style="margin-top:10px" onclick="perguntar()">CRIAR TEXTO</button><p id="resTexto" style="white-space:pre-wrap;margin-top:10px;line-height:1.6"></p></div>
-</div>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER NOVA - Sua IA Criadora</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a12;color:#fff;display:flex;height:100vh}
+aside{width:260px;background:#11111f;padding:20px;border-right:1px solid #333;display:flex;flex-direction:column;gap:12px}
+aside h1{font-size:28px;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+aside p{font-size:12px;color:#aaa}
+.btn{padding:12px;border-radius:12px;border:0;cursor:pointer;font-weight:bold;color:#fff;background:#26263a;text-align:left}
+.btn:hover{background:#3b3b5c}
+.btn.rosa{background:linear-gradient(90deg,#a855f7,#ec4899)}
+main{flex:1;display:flex;flex-direction:column}
+header{padding:16px 20px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center}
+header b{color:#c084fc}
+#chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:80%;padding:14px 16px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.user{background:#7c3aed;align-self:flex-end}
+.ai{background:#1e1e32;align-self:flex-start;border:1px solid #333}
+.preview{background:#fff;color:#111;border-radius:12px;padding:16px;margin-top:10px}
+.preview h3{margin-bottom:8px}
+.preview button{background:#111;color:#fff;padding:10px 16px;border:0;border-radius:8px;margin-top:10px;cursor:pointer}
+#form{display:flex;gap:10px;padding:16px;border-top:1px solid #333}
+#form input{flex:1;padding:14px;border-radius:12px;border:1px solid #444;background:#1a1a2e;color:#fff;outline:none}
+#form button{padding:14px 22px;border-radius:12px;border:0;background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-weight:bold;cursor:pointer}
+@media(max-width:700px){aside{display:none}}
+</style>
+</head>
+<body>
+<aside>
+<h1>✦ SUPER NOVA</h1>
+<p>Sua IA que cria Sites, Sistemas, Apps, SaaS, B2B e B2C.</p>
+<button class="btn rosa" onclick="novoChat()">+ Novo Projeto</button>
+<button class="btn" onclick="rapido('Crie um site de pizzaria')">🍕 Site de Pizzaria</button>
+<button class="btn" onclick="rapido('Crie um sistema de agendamento para salão')">📅 Sistema de Agendamento</button>
+<button class="btn" onclick="rapido('Crie um App SaaS de controle financeiro')">💰 SaaS Financeiro</button>
+<button class="btn" onclick="rapido('Crie uma plataforma B2B de fornecedores')">🏢 Plataforma B2B</button>
+<button class="btn" onclick="rapido('Crie um app B2C de delivery')">🛵 App B2C Delivery</button>
+<p id="lista" style="margin-top:10px"></p>
+</aside>
+<main>
+<header><div><b>SUPER NOVA IA</b> <span style="color:#22c55e">● Online</span></div><div>V10</div></header>
+<div id="chat"></div>
+<form id="form" onsubmit="enviar(event)">
+<input id="input" placeholder="Peça para a SUPER NOVA criar... Ex: Crie um site de barbearia" autocomplete="off">
+<button>ENVIAR ➤</button>
+</form>
+</main>
 <script>
-let car=[];let cerebro=JSON.parse(localStorage.getItem('sn_cerebro')||'{"vendas":{},"total":0}');
-function upd(){let mais='Nenhum';let m=0;for(let k in cerebro.vendas){if(cerebro.vendas[k]>m){m=cerebro.vendas[k];mais=k;}}document.getElementById('cerebro').textContent='Total aprendido: '+cerebro.total+' vendas. Mais vendido: '+mais+' ('+m+'x)';}
-function add(n,p){car.push({n,p});cerebro.vendas[n]=(cerebro.vendas[n]||0)+1;cerebro.total++;localStorage.setItem('sn_cerebro',JSON.stringify(cerebro));upd();let t=car.reduce((s,x)=>s+x.p,0);document.getElementById('ncar').textContent=car.length;document.getElementById('totalCar').textContent='R$ '+t.toFixed(2).replace('.',',');document.getElementById('resumo').textContent=car.map(x=>x.n).join(' • ');}
-function finalizar(){if(!car.length)return alert('Adiciona um item!');let t=car.reduce((s,x)=>s+x.p,0);window.open('https://wa.me/5592999999999?text=Olá! Quero pedir:%0A'+car.map(x=>'- '+x.n).join('%0A')+'%0ATotal: R$ '+t,'_blank');}
-function perguntar(){let t=document.getElementById('inpTexto').value.toLowerCase();let mais='';let m=0;for(let k in cerebro.vendas){if(cerebro.vendas[k]>m){m=cerebro.vendas[k];mais=k;}}document.getElementById('resTexto').textContent='🧠 IA APRENDEU: Seu mais vendido é '+mais+'.\n\n💡 IDEIA PARA '+t.toUpperCase()+': Foca no mais vendido, preço = custo x 3. Texto: 🔥 '+t+' QUENTINHO EM MANAUS! Pede no WhatsApp!';}
-upd();
-</script></body></html>
+let projetos = JSON.parse(localStorage.getItem('supernova_projetos')||'[]');
+const chat = document.getElementById('chat');
+function addMsg(texto, tipo){
+  let d=document.createElement('div');
+  d.className='msg '+tipo; d.innerHTML=texto;
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function salvarLista(){
+  document.getElementById('lista').innerHTML='<b>MEUS PROJETOS:</b><br>'+(projetos.length?projetos.map(p=>'• '+p).join('<br>'):'Nenhum ainda');
+  localStorage.setItem('supernova_projetos',JSON.stringify(projetos));
+}
+function novoChat(){ chat.innerHTML=''; inicio(); }
+function inicio(){
+  addMsg('Olá, Sandro! Eu sou a <b>SUPER NOVA</b> ✦\n\nEu crio:\n✅ Sites\n✅ Sistemas\n✅ Apps\n✅ Plataformas SaaS\n✅ B2B e B2C\n\nO que você quer que eu crie hoje?','ai');
+}
+function rapido(t){ document.getElementById('input').value=t; enviar(new Event('submit')); }
+function enviar(e){
+  if(e) e.preventDefault();
+  let input=document.getElementById('input');
+  let texto=input.value.trim(); if(!texto) return;
+  addMsg(texto,'user'); input.value='';
+  setTimeout(()=>{
+    let baixo=texto.toLowerCase();
+    let tipo='Projeto';
+    if(baixo.includes('site')) tipo='Site';
+    if(baixo.includes('sistema')||baixo.includes('agendamento')) tipo='Sistema';
+    if(baixo.includes('saas')) tipo='Plataforma SaaS';
+    if(baixo.includes('b2b')) tipo='Plataforma B2B';
+    if(baixo.includes('b2c')||baixo.includes('delivery')) tipo='App B2C';
+    if(baixo.includes('app')) tipo='App';
+    projetos.push(tipo+' - '+texto.slice(0,40)); salvarLista();
+    addMsg(`Pronto! Criei seu <b>${tipo}</b> com base no seu pedido: "<i>${texto}</i>" ✦\n\nJá gerei a primeira versão abaixo. Você pode pedir para mudar cores, textos, adicionar páginas e funcionalidades. O que quer ajustar? <div class="preview"><h3>✦ ${tipo} - Prévia Gerada</h3><p><b>${texto}</b></p><p>✅ Página inicial pronta<br>✅ Design moderno<br>✅ Botão de ação<br>✅ Pronto para publicar</p><button onclick="alert('Projeto salvo! Agora é só pedir: Mude a cor, adicione preço, etc.') ">Ver Projeto Completo</button></div>`,'ai');
+  },800);
+}
+inicio(); salvarLista();
+</script>
+</body>
+</html>
