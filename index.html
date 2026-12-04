@@ -6,7 +6,6 @@
 <title>SUPER NOVA - O Nascimento de uma Estrela</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
 body{background:#000;color:#fff}
 .hero{min-height:100vh;background-image:url('fundo.jpg');background-size:cover;background-position:center;display:flex;flex-direction:column}
 .fundo{background:rgba(0,0,0,0.45);min-height:100vh;display:flex;flex-direction:column}
@@ -19,20 +18,26 @@ h1{font-size:62px;letter-spacing:10px;color:#ff8c00;text-shadow:0 0 40px #ff6a00
 h2{font-size:19px;letter-spacing:7px;margin:12px 0 20px}
 p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 .botoes{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
-.btn{padding:16px 30px;border-radius:30px;font-weight:bold;cursor:pointer;border:0;font-size:14px;text-decoration:none;display:inline-block}
+.btn{padding:16px 30px;border-radius:30px;font-weight:bold;cursor:pointer;border:0;font-size:14px}
 .laranja{background:linear-gradient(90deg,#ff7a00,#ffb300);color:#000}
 .transp{background:rgba(0,0,0,0.5);color:#fff;border:1px solid #fff}
 .rodape{padding:20px;font-size:12px;letter-spacing:4px;color:#ddd;text-align:center}
-.secao{padding:60px 20px;max-width:800px;margin:0 auto;text-align:center}
-.secao h3{color:#ff8c00;font-size:28px;margin-bottom:15px;letter-spacing:2px}
-.secao p{color:#ccc;margin:0 auto 20px}
-.cards{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:25px}
-.card{background:#111;border:1px solid #333;border-radius:16px;padding:20px;width:230px;text-align:left}
-.card b{color:#ffb300}
-.card span{color:#ccc;font-size:13px;line-height:1.5;display:block;margin-top:8px}
-.caixa{background:#111;border:1px solid #333;border-radius:16px;padding:20px;text-align:left}
-.caixa textarea{width:100%;height:90px;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:12px;font-size:14px}
-.resp{margin-top:15px;background:#000;border:1px solid #ff8c00;border-radius:12px;padding:15px;font-size:14px;line-height:1.6;white-space:pre-wrap;display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:999;align-items:center;justify-content:center;padding:15px}
+.modal.aberto{display:flex}
+.caixa-modal{background:#111;border:2px solid #ff8c00;border-radius:20px;max-width:620px;width:100%;padding:25px;max-height:92vh;overflow:auto}
+.caixa-modal h3{color:#ff8c00;font-size:24px;margin-bottom:8px}
+.caixa-modal p{color:#ddd;font-size:14px}
+.fechar{float:right;background:#ff8c00;border:0;padding:8px 14px;border-radius:50%;font-weight:bold;cursor:pointer}
+.opcao{width:100%;text-align:left;background:#000;border:1px solid #444;border-radius:14px;color:#fff;padding:16px;margin-top:12px;cursor:pointer;font-size:15px}
+.opcao:hover{border-color:#ff8c00}
+.opcao b{color:#ffb300}
+.chat{margin-top:15px;display:flex;gap:8px}
+.chat input{flex:1;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:12px}
+.resultado{margin-top:18px;background:#fff;color:#000;border-radius:16px;overflow:hidden;display:none;text-align:left}
+.resultado .topo-result{background:#ff8c00;padding:16px;font-weight:900;font-size:20px}
+.resultado .corpo{padding:16px}
+.resultado .item{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:10px 0;font-size:14px}
+.resultado .cta{background:#000;color:#fff;text-align:center;padding:14px;font-weight:bold;margin-top:12px;border-radius:12px}
 @media(max-width:600px){h1{font-size:42px;letter-spacing:5px}}
 </style>
 </head>
@@ -44,41 +49,54 @@ p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 <h2>O NASCIMENTO DE UMA ESTRELA</h2>
 <p>"No espaço sideral, uma estrela explodiu. E no lugar da destruição, nasceu a mais brilhante de todas. Laranja. Dourada. Feita para criar, proteger e construir o futuro."</p>
 <div class="botoes">
-<a class="btn laranja" href="#conhecer">CONHECER A SUPER NOVA</a>
-<a class="btn transp" href="#criar">COMEÇAR A CRIAR →</a>
+<button class="btn laranja" onclick="abrir('m1')">CONHECER A SUPER NOVA</button>
+<button class="btn transp" onclick="abrir('m2')">COMEÇAR A CRIAR →</button>
 </div>
 </div>
 <div class="rodape">MANAUS - AMAZONAS - 2026</div>
 </div></div>
-
-<div id="conhecer" class="secao">
-<h3>O QUE A SUPER NOVA FAZ?</h3>
-<p>Ela cria o que você pedir. Site, sistema, loja, app, SaaS. Você fala, ela cria.</p>
-<div class="cards">
-<div class="card"><b>🌐 Sites</b><span>Site, landing page, portfólio, loja virtual completo.</span></div>
-<div class="card"><b>⚙️ Sistemas</b><span>Sistema de agendamento, controle de vendas, gestão.</span></div>
-<div class="card"><b>🚀 SaaS / B2B / B2C</b><span>Seu projeto vira um negócio real, pronto pra vender.</span></div>
-</div>
-<div style="margin-top:30px"><a class="btn laranja" href="#criar">QUERO CRIAR AGORA →</a></div>
-</div>
-
-<div id="criar" class="secao">
-<h3>COMEÇAR A CRIAR</h3>
-<p>Escreve o que você quer. Exemplo: "Quero um site de salgados com cardápio"</p>
-<div class="caixa">
-<textarea id="pedido" placeholder="O que a SUPER NOVA vai criar pra você hoje?"></textarea>
-<button class="btn laranja" style="width:100%;margin-top:12px" onclick="criar()">✦ CRIAR COM A SUPER NOVA</button>
-<div id="resposta" class="resp"></div>
-</div>
-</div>
-
+<div id="m1" class="modal"><div class="caixa-modal">
+<button class="fechar" onclick="fecharBtn('m1')">X</button>
+<h3>✦ O QUE A SUPER NOVA FAZ?</h3>
+<p>Você fala, ela cria. Você NÃO precisa saber programar.<br><br>
+🌐 <b style="color:#ffb300">Sites</b> - Site, loja, landing page<br>
+⚙️ <b style="color:#ffb300">Sistemas</b> - Agendamento, vendas<br>
+🚀 <b style="color:#ffb300">SaaS</b> - Seu negócio pronto pra vender</p>
+<button class="btn laranja" style="width:100%;margin-top:15px" onclick="fecharBtn('m1');abrir('m2')">QUERO CRIAR AGORA →</button>
+</div></div>
+<div id="m2" class="modal"><div class="caixa-modal">
+<button class="fechar" onclick="fecharBtn('m2')">X</button>
+<h3>✦ O QUE VOCÊ QUER CRIAR?</h3>
+<p>É só clicar. Sem código, sem curso, sem VS Code.</p>
+<button class="opcao" onclick="gerar('salgados')">🍗 <b>Site de Salgados</b><br><span style="font-size:13px;color:#ccc">Cardápio, preços, botão de WhatsApp</span></button>
+<button class="opcao" onclick="gerar('loja')">🛍️ <b>Minha Loja</b><br><span style="font-size:13px;color:#ccc">Produtos, preços, vender online</span></button>
+<button class="opcao" onclick="gerar('agenda')">📅 <b>Sistema de Agendamento</b><br><span style="font-size:13px;color:#ccc">Salão, barbearia, clínica</span></button>
+<div class="chat"><input id="pedido" placeholder="Ou escreve aqui: quero um site de..."><button class="btn laranja" onclick="gerarTexto()">Criar</button></div>
+<div id="resultado" class="resultado"><div class="topo-result" id="r-titulo"></div><div class="corpo"><div id="r-itens"></div><div class="cta">✅ SEU SITE ESTÁ PRONTO! É SÓ USAR</div></div></div>
+</div></div>
 <script>
-function criar(){
-var p=document.getElementById('pedido').value;
-var r=document.getElementById('resposta');
-if(!p){alert('Escreve o que você quer criar!');return;}
+function abrir(id){document.getElementById(id).classList.add('aberto')}
+function fecharBtn(id){document.getElementById(id).classList.remove('aberto')}
+function gerar(tipo){
+var titulo='', itens='';
+if(tipo==='salgados'){titulo='🍗 MADAME COXINHA - SALGADOS'; itens='<div class=item><span>Coxinha de Frango</span><b>R$ 5,00</b></div><div class=item><span>Bolinha de Queijo</span><b>R$ 5,00</b></div><div class=item><span>Kibe</span><b>R$ 5,00</b></div><div class=item><span>Enroladinho</span><b>R$ 5,00</b></div>';}
+if(tipo==='loja'){titulo='🛍️ MINHA LOJA'; itens='<div class=item><span>Produto 1 - Camisa</span><b>R$ 49,90</b></div><div class=item><span>Produto 2 - Boné</span><b>R$ 29,90</b></div><div class=item><span>Produto 3 - Caneca</span><b>R$ 19,90</b></div>';}
+if(tipo==='agenda'){titulo='📅 TÁ AGENDADO'; itens='<div class=item><span>09:00 - Corte Masculino</span><b>Disponível</b></div><div class=item><span>10:00 - Escova</span><b>Disponível</b></div><div class=item><span>11:00 - Manicure</span><b>Disponível</b></div>';}
+mostrar(titulo,itens);
+}
+function gerarTexto(){
+var p=document.getElementById('pedido').value.toLowerCase();
+if(p.includes('salga')||p.includes('coxinha')) gerar('salgados');
+else if(p.includes('loja')||p.includes('vender')) gerar('loja');
+else if(p.includes('agenda')||p.includes('salao')||p.includes('barbear')) gerar('agenda');
+else gerar('salgados');
+}
+function mostrar(titulo,itens){
+var r=document.getElementById('resultado');
+document.getElementById('r-titulo').innerHTML=titulo;
+document.getElementById('r-itens').innerHTML=itens;
 r.style.display='block';
-r.textContent='✦ SUPER NOVA criando...\n\nVocê pediu: '+p+'\n\n1. Vou criar a estrutura\n2. Vou criar o visual laranja/dourado\n3. Vou deixar pronto pra você vender\n\nEm breve essa área vai gerar o site completo na hora. Por enquanto, me fala no WhatsApp o que você quer que eu já gero pra você!';
+r.scrollIntoView({behavior:'smooth',block:'center'});
 }
 </script>
 </body>
