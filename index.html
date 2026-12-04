@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SUPER NOVA V10 - Sistema</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#0f0f12;color:#fff;font-family:sans-serif}.top{padding:16px 5vw;border-bottom:1px solid #ffffff20}.top b{letter-spacing:3px}.top b span{color:#ff9d2e}.main{padding:20px 5vw;max-width:900px;margin:auto}.box{background:#17171d;border:1px solid #ffffff15;border-radius:16px;padding:18px;margin-top:14px}input{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#1a1208;color:#fff;margin-top:8px}.btn{padding:12px 20px;border-radius:100px;border:none;font-weight:800;cursor:pointer}.btn1{background:#ff9d2e}.btn2{background:#fff}.item{background:#1a1a22;border:1px solid #ffffff12;border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:12px;align-items:center}.item img{width:90px;height:90px;object-fit:cover;border-radius:10px}.item button{padding:9px 14px;border-radius:100px;border:none;background:#ff9d2e;font-weight:800}</style></head>
+<body><div class="top"><b>SUPER <span>NOVA</span> V10</b> <span style="color:#7CFF7C;font-size:12px">● NO GITHUB + VERCEL - SERVIDOR RESOLVIDO</span></div>
+<div class="main"><h1>Olá, Sandro.<br><span style="color:#ff9d2e">Agora com servidor de verdade.</span></h1>
+<div class="box"><h3>🧠 IA que aprende</h3><p id="cerebro" style="color:#aaa;margin-top:8px">Ainda não aprendeu. Vende um item.</p></div>
+<div class="box"><h3>🍕 Cardápio</h3>
+<div class="item"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400"><div><b>Frango ao Molho Especial</b><br><span style="color:#ffab4a">R$ 18,00</span><br><button onclick="add('Frango ao Molho Especial',18)">+ ADICIONAR</button></div></div>
+<div class="item"><img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?w=400"><div><b>Frango Frito Crocante</b><br><span style="color:#ffab4a">R$ 15,00</span><br><button onclick="add('Frango Frito Crocante',15)">+ ADICIONAR</button></div></div>
+<div class="item"><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=400"><div><b>Batata Frita da Casa</b><br><span style="color:#ffab4a">R$ 10,00</span><br><button onclick="add('Batata Frita da Casa',10)">+ ADICIONAR</button></div></div>
+</div>
+<div class="box"><h3>🛒 Carrinho: <span id="ncar">0</span> • Total: <span id="totalCar">R$ 0,00</span></h3><p id="resumo" style="color:#aaa">Nenhum item.</p><button class="btn btn1" style="background:#25D366;margin-top:10px" onclick="finalizar()">✅ PEDIR NO WHATSAPP</button></div>
+<div class="box"><h3>💬 IA Texto</h3><input id="inpTexto" placeholder="Ex: coxinha"><button class="btn btn1" style="margin-top:10px" onclick="perguntar()">CRIAR TEXTO</button><p id="resTexto" style="white-space:pre-wrap;margin-top:10px;line-height:1.6"></p></div>
+</div>
+<script>
+let car=[];let cerebro=JSON.parse(localStorage.getItem('sn_cerebro')||'{"vendas":{},"total":0}');
+function upd(){let mais='Nenhum';let m=0;for(let k in cerebro.vendas){if(cerebro.vendas[k]>m){m=cerebro.vendas[k];mais=k;}}document.getElementById('cerebro').textContent='Total aprendido: '+cerebro.total+' vendas. Mais vendido: '+mais+' ('+m+'x)';}
+function add(n,p){car.push({n,p});cerebro.vendas[n]=(cerebro.vendas[n]||0)+1;cerebro.total++;localStorage.setItem('sn_cerebro',JSON.stringify(cerebro));upd();let t=car.reduce((s,x)=>s+x.p,0);document.getElementById('ncar').textContent=car.length;document.getElementById('totalCar').textContent='R$ '+t.toFixed(2).replace('.',',');document.getElementById('resumo').textContent=car.map(x=>x.n).join(' • ');}
+function finalizar(){if(!car.length)return alert('Adiciona um item!');let t=car.reduce((s,x)=>s+x.p,0);window.open('https://wa.me/5592999999999?text=Olá! Quero pedir:%0A'+car.map(x=>'- '+x.n).join('%0A')+'%0ATotal: R$ '+t,'_blank');}
+function perguntar(){let t=document.getElementById('inpTexto').value.toLowerCase();let mais='';let m=0;for(let k in cerebro.vendas){if(cerebro.vendas[k]>m){m=cerebro.vendas[k];mais=k;}}document.getElementById('resTexto').textContent='🧠 IA APRENDEU: Seu mais vendido é '+mais+'.\n\n💡 IDEIA PARA '+t.toUpperCase()+': Foca no mais vendido, preço = custo x 3. Texto: 🔥 '+t+' QUENTINHO EM MANAUS! Pede no WhatsApp!';}
+upd();
+</script></body></html>
