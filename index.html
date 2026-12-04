@@ -6,7 +6,9 @@
 <title>SUPER NOVA - O Nascimento de uma Estrela</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;min-height:100vh;background-image:url('fundo.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+html{scroll-behavior:smooth}
+body{background:#000;color:#fff}
+.hero{min-height:100vh;background-image:url('fundo.jpg');background-size:cover;background-position:center;display:flex;flex-direction:column}
 .fundo{background:rgba(0,0,0,0.45);min-height:100vh;display:flex;flex-direction:column}
 .topo{padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:900;letter-spacing:3px;font-size:22px}
@@ -17,26 +19,67 @@ h1{font-size:62px;letter-spacing:10px;color:#ff8c00;text-shadow:0 0 40px #ff6a00
 h2{font-size:19px;letter-spacing:7px;margin:12px 0 20px}
 p{max-width:660px;line-height:1.7;color:#eee;font-size:15px}
 .botoes{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
-.btn{padding:16px 30px;border-radius:30px;font-weight:bold;cursor:pointer;border:0;font-size:14px}
+.btn{padding:16px 30px;border-radius:30px;font-weight:bold;cursor:pointer;border:0;font-size:14px;text-decoration:none;display:inline-block}
 .laranja{background:linear-gradient(90deg,#ff7a00,#ffb300);color:#000}
 .transp{background:rgba(0,0,0,0.5);color:#fff;border:1px solid #fff}
 .rodape{padding:20px;font-size:12px;letter-spacing:4px;color:#ddd;text-align:center}
+.secao{padding:60px 20px;max-width:800px;margin:0 auto;text-align:center}
+.secao h3{color:#ff8c00;font-size:28px;margin-bottom:15px;letter-spacing:2px}
+.secao p{color:#ccc;margin:0 auto 20px}
+.cards{display:flex;gap:15px;flex-wrap:wrap;justify-content:center;margin-top:25px}
+.card{background:#111;border:1px solid #333;border-radius:16px;padding:20px;width:230px;text-align:left}
+.card b{color:#ffb300}
+.card span{color:#ccc;font-size:13px;line-height:1.5;display:block;margin-top:8px}
+.caixa{background:#111;border:1px solid #333;border-radius:16px;padding:20px;text-align:left}
+.caixa textarea{width:100%;height:90px;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:12px;font-size:14px}
+.resp{margin-top:15px;background:#000;border:1px solid #ff8c00;border-radius:12px;padding:15px;font-size:14px;line-height:1.6;white-space:pre-wrap;display:none}
 @media(max-width:600px){h1{font-size:42px;letter-spacing:5px}}
 </style>
 </head>
 <body>
-<div class="fundo">
+<div class="hero"><div class="fundo">
 <div class="topo"><div class="logo">✦ SUPER <span>NOVA</span></div><a href="#">Início</a></div>
 <div class="meio">
 <h1>SUPER NOVA</h1>
 <h2>O NASCIMENTO DE UMA ESTRELA</h2>
 <p>"No espaço sideral, uma estrela explodiu. E no lugar da destruição, nasceu a mais brilhante de todas. Laranja. Dourada. Feita para criar, proteger e construir o futuro."</p>
 <div class="botoes">
-<button class="btn laranja">CONHECER A SUPER NOVA</button>
-<button class="btn transp">COMEÇAR A CRIAR →</button>
+<a class="btn laranja" href="#conhecer">CONHECER A SUPER NOVA</a>
+<a class="btn transp" href="#criar">COMEÇAR A CRIAR →</a>
 </div>
 </div>
 <div class="rodape">MANAUS - AMAZONAS - 2026</div>
+</div></div>
+
+<div id="conhecer" class="secao">
+<h3>O QUE A SUPER NOVA FAZ?</h3>
+<p>Ela cria o que você pedir. Site, sistema, loja, app, SaaS. Você fala, ela cria.</p>
+<div class="cards">
+<div class="card"><b>🌐 Sites</b><span>Site, landing page, portfólio, loja virtual completo.</span></div>
+<div class="card"><b>⚙️ Sistemas</b><span>Sistema de agendamento, controle de vendas, gestão.</span></div>
+<div class="card"><b>🚀 SaaS / B2B / B2C</b><span>Seu projeto vira um negócio real, pronto pra vender.</span></div>
 </div>
+<div style="margin-top:30px"><a class="btn laranja" href="#criar">QUERO CRIAR AGORA →</a></div>
+</div>
+
+<div id="criar" class="secao">
+<h3>COMEÇAR A CRIAR</h3>
+<p>Escreve o que você quer. Exemplo: "Quero um site de salgados com cardápio"</p>
+<div class="caixa">
+<textarea id="pedido" placeholder="O que a SUPER NOVA vai criar pra você hoje?"></textarea>
+<button class="btn laranja" style="width:100%;margin-top:12px" onclick="criar()">✦ CRIAR COM A SUPER NOVA</button>
+<div id="resposta" class="resp"></div>
+</div>
+</div>
+
+<script>
+function criar(){
+var p=document.getElementById('pedido').value;
+var r=document.getElementById('resposta');
+if(!p){alert('Escreve o que você quer criar!');return;}
+r.style.display='block';
+r.textContent='✦ SUPER NOVA criando...\n\nVocê pediu: '+p+'\n\n1. Vou criar a estrutura\n2. Vou criar o visual laranja/dourado\n3. Vou deixar pronto pra você vender\n\nEm breve essa área vai gerar o site completo na hora. Por enquanto, me fala no WhatsApp o que você quer que eu já gero pra você!';
+}
+</script>
 </body>
 </html>
